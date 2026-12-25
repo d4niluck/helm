@@ -2,6 +2,10 @@
   <img src="assets/helm.png" width="224" height="224" alt="Helm" />
 </p>
 
+<p align="center">
+  <a href="https://github.com/d4niluck/helm/releases/latest/download/Helm.dmg"><img src="assets/download-macos.svg" width="246" height="48" alt="Download for macOS" /></a>
+</p>
+
 <h1 align="center">Helm</h1>
 
 <p align="center"><b>Личный ИИ-агент с собственным Linux на вашем Mac.</b></p>
@@ -70,7 +74,7 @@
 
 ## Установка
 
-[**Скачать Helm.dmg для Apple Silicon**](https://github.com/d4niluck/helm/releases/download/v0.1.3/Helm.dmg) · [Выпуски и контрольные суммы](https://github.com/d4niluck/helm/releases)
+[**Скачать Helm.dmg для Apple Silicon**](https://github.com/d4niluck/helm/releases/latest/download/Helm.dmg) · [Выпуски и контрольные суммы](https://github.com/d4niluck/helm/releases)
 
 1. Откройте образ, перетащите Helm в «Программы» и извлеките образ.
 2. Запустите Helm из «Программ». Для этой экспериментальной сборки используется локальная подпись Ad Hoc. Нотариальная проверка Apple не проводилась. Если вы доверяете источнику, следуйте [инструкции Apple](https://support.apple.com/ru-ru/102445). При предупреждении о повреждении или вредоносном ПО прекратите установку.
