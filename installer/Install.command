@@ -4,8 +4,8 @@ set -euo pipefail
 umask 077
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin
 here=$(cd "$(dirname "$0")" && pwd)
-pin='3a050c37453e6a57e50b772a49e07ed02a59ec0852ab907a2d92e4284b3430e5'
-origin='bundled'
+pin='bf52c9c24f3b14a7494c51416e4f7e1f5d3f22dabf1fca8c0651a5008126e2a1'
+origin='https://github.com/d4niluck/helm/releases/download/v0.1.3/'
 catalog="$here/catalog.json"
 support="$HOME/Library/Application Support"
 profile="$support/Helm"
@@ -42,15 +42,6 @@ check_new() {
     if [[ -e "$path" || -L "$path" ]]; then echo "Already exists: $path"; exit 1; fi
   done
 }
-if [[ "$origin" == bundled ]]; then
-  for component in desktop.zip engine.tgz linux.gz pi.tgz; do
-    if [[ ! -f "$here/artifacts/$component" ]]; then
-      echo "Не найден artifacts/$component. Нужен полный комплект Helm 0.1.0."
-      echo "См. раздел «Установка» в README на https://github.com/d4niluck/helm"
-      exit 1
-    fi
-  done
-fi
 mkdir -p "$apps" "$work"
 exec 9>"$work/installation.lock"
 lockf -t 0 9 || { echo "Установка уже запущена"; exit 1; }
@@ -72,7 +63,7 @@ if [[ "$mode" == interactive ]]; then
   read -r -p "Начать установку? [y/N] " answer
   [[ "$answer" == y ]] || exit 0
 fi
-[[ $(shasum -a 256 "$here/unpack.mjs" | cut -d' ' -f1) == '38d10331aa77b86b4181526826454c789261c3657698ae12ab61d4ed2da4c002' ]] || exit 1
+[[ $(shasum -a 256 "$here/unpack.mjs" | cut -d' ' -f1) == '3f4150c9bea7adb08ae4642634e2191fe6fabdd6533ea0221821e323d1e3afe5' ]] || exit 1
 if [[ -f "$work/staging" && -d "$stage" ]]; then rm -rf -- "$stage"; fi
 transfer install
 mkdir "$stage"

@@ -62,10 +62,12 @@ async function weights(folder, name) {
   assert.equal(hash.digest("hex"), fs.readFileSync(join(engine, name + ".sha"), "utf8"));
 }
 
-await sparseDisk();
-console.log("Проверка текстовой модели");
-await weights(text, "text");
-console.log("Проверка модели со зрением");
-await weights(vision, "vision");
-for (const part of ["encoding.json", "tokenizer.json", "speculator"])
-  fs.symlinkSync(join("../..", model, part), join(vision, part));
+if (archive !== "-") await sparseDisk();
+if (packed !== "-") {
+  console.log("Проверка текстовой модели");
+  await weights(text, "text");
+  console.log("Проверка модели со зрением");
+  await weights(vision, "vision");
+  for (const part of ["encoding.json", "tokenizer.json", "speculator"])
+    fs.symlinkSync(join("../..", model, part), join(vision, part));
+}

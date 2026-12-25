@@ -111,7 +111,7 @@ func prepare() async throws {
         }
         let bytes = missing.reduce(0) { $0 + min(catalog.blockSize, f.size - $1 * catalog.blockSize) }
         needed += bytes
-        print(f.name, bytes, "bytes")
+        FileHandle.standardOutput.write(Data("\(f.name) \(bytes) bytes\n".utf8))
         plans.append((f, missing))
     }
     // No model assembly copy. Allow 6 GiB for unpacked binaries, sparse Linux,
@@ -153,7 +153,7 @@ func prepare() async throws {
         do {
             for start in stride(from: 0, to: missing.count, by: 3) {
                 try checkStop()
-                if start % 30 == 0 { print(f.name, start, "/", missing.count) }
+                FileHandle.standardOutput.write(Data("\(f.name) \(start) / \(missing.count)\n".utf8))
                 let batch = missing[start..<min(start + 3, missing.count)]
                 let tasks = batch.map { i in
                     Task.detached {
@@ -215,6 +215,10 @@ func prepare() async throws {
     static func main() async {
         do {
             let args = CommandLine.arguments
+            if args.count == 4 && args[1] == "exchange" {
+                guard renamex_np(args[2], args[3], UInt32(RENAME_SWAP)) == 0 else { throw Failure.unsupported }
+                return
+            }
             if args.count == 4 && args[1] == "clone" {
                 guard clonefile(args[2], args[3], 0) == 0 else { throw Failure.unsupported }
                 return
