@@ -1,0 +1,15 @@
+.DS_Store
+.env*
+artifacts/
+*.ext4
+*.safetensors
+*.app/
+*.zip
+*.tgz
+*.gz
+*.log
+*.jsonl
+*.pem
+*.key
+.swiftpm/
+.build/
